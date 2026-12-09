@@ -82,6 +82,8 @@ class LazyMap<K, V>(private val compute: (K) -> V) {
 
 fun Int.divisors() = (1..this / 2).filter { this % it == 0 }.toList()
 
+fun gauss(n: Long) = n * (n + 1) / 2
+
 val integers = generateSequence(0) { it + 1 }
 
 typealias Point = Pair<Int, Int>
