@@ -69,10 +69,14 @@ fun <T> Collection<T>.powerSet(): Set<Set<T>> = when {
     else -> drop(1).powerSet().let { it + it.map { it + first() } }
 }
 
-fun <T> cartesianProduct(vararg lists: List<T>): Set<List<T>> =
-    lists.fold(listOf(listOf<T>())) { acc, set ->
-        acc.flatMap { list -> set.map { element -> list + element } }
-    }.toSet()
+fun <T> cartesianProduct(vararg lists: List<T>): Sequence<List<T>> =
+    lists.fold(sequenceOf(listOf())) { acc, iterable ->
+        acc.flatMap { existingCombination ->
+            iterable.asSequence().map { element ->
+                existingCombination + element
+            }
+        }
+    }
 
 class LazyMap<K, V>(private val compute: (K) -> V) {
     private val map = hashMapOf<K, V>()
